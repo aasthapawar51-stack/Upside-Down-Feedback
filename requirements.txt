@@ -1,6 +1,6 @@
 streamlit
 gspread
 google-auth
-qrode[pil]
+qrcode[pil]
 pillow
 pandas
