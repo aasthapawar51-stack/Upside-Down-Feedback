@@ -1,8 +1,8 @@
-
 import streamlit as st
 import re
 import gspread
 from datetime import datetime
+
 
 # ---------------- PAGE CONFIGURATION ----------------
 
@@ -13,6 +13,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
+
 # ---------------- SESSION STATE ----------------
 
 if "page" not in st.session_state:
@@ -20,6 +21,7 @@ if "page" not in st.session_state:
 
 if "responses" not in st.session_state:
     st.session_state.responses = []
+
 
 # ---------------- STRANGER THINGS DESIGN ----------------
 
@@ -152,7 +154,7 @@ def save_to_google_sheets(response):
         [
             response["Timestamp"],
             response["Student Name"],
-            response["Department"],
+            response["CC Code"],
             response["Website Rating"],
             response["Team Behaviour Rating"],
             response["Question Difficulty"],
@@ -193,10 +195,12 @@ def welcome_page():
     col1, col2, col3 = st.columns([1, 1.5, 1])
 
     with col2:
+
         if st.button(
             "ENTER THE UPSIDE DOWN",
             use_container_width=True
         ):
+
             st.session_state.page = "feedback"
             st.rerun()
 
@@ -235,13 +239,14 @@ def feedback_page():
         key="student_name"
     )
 
-    department = st.text_input(
+    cc_code = st.text_input(
         "CC-code/PRNC",
         placeholder="Enter your CC-code/PRNC",
-        key="department"
+        key="cc_code"
     )
 
     st.divider()
+
 
     # QUESTION 1
 
@@ -251,6 +256,7 @@ def feedback_page():
         "stars",
         key="website_rating"
     )
+
 
     # QUESTION 2
 
@@ -262,6 +268,7 @@ def feedback_page():
         "stars",
         key="team_rating"
     )
+
 
     # QUESTION 3
 
@@ -281,6 +288,7 @@ def feedback_page():
         index=None,
         key="question_difficulty"
     )
+
 
     # QUESTION 4
 
@@ -305,6 +313,7 @@ def feedback_page():
             key="difficulty_description"
         )
 
+
     # QUESTION 5
 
     st.markdown("### 5. How was the overall event?")
@@ -313,6 +322,7 @@ def feedback_page():
         "stars",
         key="overall_rating"
     )
+
 
     # QUESTION 6
 
@@ -331,6 +341,7 @@ def feedback_page():
         "Your feedback will remain confidential."
     )
 
+
     # SUBMIT BUTTON
 
     submitted = st.button(
@@ -338,40 +349,50 @@ def feedback_page():
         use_container_width=True
     )
 
+
     # ---------------- VALIDATION AND SUBMISSION ----------------
 
     if submitted:
 
         if not name.strip():
+
             st.error("Please enter your name.")
 
         elif not re.fullmatch(r"[A-Za-z ]+", name.strip()):
+
             st.error(
                 "Name should contain only alphabets and spaces."
             )
 
-        elif not CC-code/PRNC.strip():
+        elif not cc_code.strip():
+
             st.error("Please enter your CC-code/PRNC.")
 
         elif website_rating is None:
+
             st.error("Please rate the website.")
 
         elif team_rating is None:
+
             st.error("Please rate the team.")
 
         elif difficulty is None:
+
             st.error("Please select question difficulty.")
 
         elif faced_difficulties is None:
+
             st.error("Please answer the difficulties question.")
 
         elif (
             faced_difficulties == "Yes"
             and not difficulty_description.strip()
         ):
+
             st.error("Please describe the difficulties you faced.")
 
         elif overall_rating is None:
+
             st.error("Please rate the overall event.")
 
         else:
@@ -379,17 +400,29 @@ def feedback_page():
             # CREATE RESPONSE DICTIONARY
 
             response = {
+
                 "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+
                 "Student Name": name.strip(),
-                "CC-code/PRNC": .strip(),
+
+                "CC Code": cc_code.strip(),
+
                 "Website Rating": website_rating + 1,
+
                 "Team Behaviour Rating": team_rating + 1,
+
                 "Question Difficulty": difficulty,
+
                 "Faced Difficulties": faced_difficulties,
+
                 "Difficulty Description": difficulty_description.strip(),
+
                 "Overall Event Rating": overall_rating + 1,
+
                 "Suggestions": suggestions.strip()
+
             }
+
 
             # SAVE RESPONSE TO GOOGLE SHEETS
 
@@ -397,7 +430,9 @@ def feedback_page():
 
                 save_to_google_sheets(response)
 
-                st.success("Your feedback has been saved successfully!")
+                st.success(
+                    "Your feedback has been saved successfully!"
+                )
 
                 st.session_state.responses.append(response)
 
@@ -407,8 +442,12 @@ def feedback_page():
 
             except Exception as e:
 
-                st.error("Unable to save feedback. Please try again.")
+                st.error(
+                    "Unable to save feedback. Please try again."
+                )
+
                 st.error(f"Error type: {type(e).__name__}")
+
                 st.error(f"Error details: {str(e)}")
 
 
@@ -441,10 +480,12 @@ def success_page():
     col1, col2, col3 = st.columns([1, 1.5, 1])
 
     with col2:
+
         if st.button(
             "RETURN TO HAWKINS",
             use_container_width=True
         ):
+
             st.session_state.page = "welcome"
             st.rerun()
 
@@ -452,11 +493,14 @@ def success_page():
 # ---------------- PAGE NAVIGATION ----------------
 
 if st.session_state.page == "welcome":
+
     welcome_page()
 
 elif st.session_state.page == "feedback":
+
     feedback_page()
 
 elif st.session_state.page == "success":
+
     success_page()
 
