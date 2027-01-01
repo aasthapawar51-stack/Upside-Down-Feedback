@@ -236,7 +236,7 @@ def feedback_page():
     )
 
     department = st.text_input(
-        "Department / Class",
+        "CC-code/PRNC",
         placeholder="Enter your CC-code/PRNC",
         key="department"
     )
