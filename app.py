@@ -350,8 +350,8 @@ def feedback_page():
                 "Name should contain only alphabets and spaces."
             )
 
-        elif not department.strip():
-            st.error("Please enter your department.")
+        elif not CC-code/PRNC.strip():
+            st.error("Please enter your CC-code/PRNC.")
 
         elif website_rating is None:
             st.error("Please rate the website.")
@@ -381,7 +381,7 @@ def feedback_page():
             response = {
                 "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 "Student Name": name.strip(),
-                "Department": department.strip(),
+                "CC-code/PRNC": .strip(),
                 "Website Rating": website_rating + 1,
                 "Team Behaviour Rating": team_rating + 1,
                 "Question Difficulty": difficulty,
